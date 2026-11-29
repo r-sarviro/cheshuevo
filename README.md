@@ -2,9 +2,32 @@
 
 **Language:** [EN](README.md) · [RU](README.ru.md)
 
-Public client for a dragon rental MVP: landing, about, booking, personal cabinet, and a small test-flight mini-game.
+Client SPA for a dragon rental MVP: React, TypeScript, Vite, Feature-Sliced Design.
 
-Stack: React 19, TypeScript, Vite, Feature-Sliced Design. Data goes through a live HTTP API (`openapi.json` → generated types). Forms use React Hook Form + Zod.
+## Features
+
+- Landing with hero, catalog, and info blocks
+- About / how it works / place / contacts
+- Dragon page with booking wizard
+- Personal cabinet (email OTP login, bookings, profile)
+- Legal pages: privacy policy and personal-data consent
+- Test-flight mini-game
+- Live HTTP API via `openapi.json` → generated types
+- Forms with React Hook Form + Zod
+- SEO assets: `canonical` / `og:url`, `robots.txt` and `sitemap.xml` from `VITE_SITE_URL`
+
+## Stack
+
+- React 19 + TypeScript + Vite
+- Feature-Sliced Design
+- React Hook Form + Zod
+- Vitest, Playwright
+
+## Requirements
+
+- Node.js 20+
+- Yarn
+- A running API reachable via `VITE_API_BASE_URL`
 
 ## Quick start
 
@@ -25,7 +48,7 @@ yarn dev
 | `yarn preview`      | Preview production build                            |
 | `yarn lint`         | ESLint                                              |
 | `yarn lint:fix`     | ESLint with autofix                                 |
-| `yarn lint:fsd`     | Steiger (FSD)                                       |
+| `yarn lint:fsd`     | Steiger (Feature-Sliced Design)                     |
 | `yarn format`       | Prettier write                                      |
 | `yarn format:check` | Prettier check                                      |
 | `yarn typecheck`    | TypeScript check                                    |
@@ -67,6 +90,8 @@ After changing `openapi.json`, regenerate client types with `yarn api:types`.
 | `/404`                             | Not found                               |
 
 ## Project structure
+
+Feature-Sliced Design layout:
 
 ```text
 src/
