@@ -2,9 +2,32 @@
 
 **Язык:** [EN](README.md) · [RU](README.ru.md)
 
-Публичный клиент проката драконов (MVP): лендинг, «О прокате», бронь, личный кабинет и мини-игра test-flight.
+Клиентское SPA проката драконов (MVP): React, TypeScript, Vite, Feature-Sliced Design.
 
-Стек: React 19, TypeScript, Vite, Feature-Sliced Design. Данные идут через живой HTTP API (`openapi.json` → сгенерированные типы). Формы — React Hook Form + Zod.
+## Возможности
+
+- Лендинг с hero, каталогом и инфо-блоками
+- «О прокате» / как это работает / место / контакты
+- Страница дракона с мастером бронирования
+- Личный кабинет (вход по email OTP, брони, профиль)
+- Юридические страницы: политика конфиденциальности и согласие на обработку ПДн
+- Мини-игра test-flight
+- Живой HTTP API через `openapi.json` → сгенерированные типы
+- Формы на React Hook Form + Zod
+- SEO: `canonical` / `og:url`, `robots.txt` и `sitemap.xml` из `VITE_SITE_URL`
+
+## Стек
+
+- React 19 + TypeScript + Vite
+- Feature-Sliced Design
+- React Hook Form + Zod
+- Vitest, Playwright
+
+## Требования
+
+- Node.js 20+
+- Yarn
+- Запущенный API, доступный по `VITE_API_BASE_URL`
 
 ## Быстрый старт
 
@@ -25,7 +48,7 @@ yarn dev
 | `yarn preview`      | Превью сборки                                              |
 | `yarn lint`         | ESLint                                                     |
 | `yarn lint:fix`     | ESLint с автофиксом                                        |
-| `yarn lint:fsd`     | Steiger (FSD)                                              |
+| `yarn lint:fsd`     | Steiger (Feature-Sliced Design)                            |
 | `yarn format`       | Prettier write                                             |
 | `yarn format:check` | Prettier check                                             |
 | `yarn typecheck`    | Проверка TypeScript                                        |
@@ -66,7 +89,9 @@ yarn dev
 | `/test-flight`                     | Мини-игра                                       |
 | `/404`                             | Страница 404                                    |
 
-## Структура (FSD)
+## Структура проекта
+
+Раскладка Feature-Sliced Design:
 
 ```text
 src/
