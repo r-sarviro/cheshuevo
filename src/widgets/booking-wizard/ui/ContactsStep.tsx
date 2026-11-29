@@ -7,6 +7,7 @@ import {
   bookingContactsSchema,
   type TBookingContactsValue,
 } from '@/features/booking-contacts'
+import { ConsentLine } from '@/features/legal-consent'
 import { useRequestEmailCodeMutation } from '@/features/verify-email'
 import { Button, ButtonText } from '@/shared/ui/button'
 import { Note } from '@/shared/ui/note'
@@ -107,6 +108,7 @@ const ContactsStep = () => {
             </ButtonText>
           </>
         }
+        footnote={<ConsentLine buttonLabel={t('booking.sendCode')} />}
         onSubmit={handleSubmit(onValid)}
       />
     </div>

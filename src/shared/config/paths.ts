@@ -42,3 +42,8 @@ export const CABINET_PROFILE_PATH = '/cabinet/profile'
 export function cabinetBookingPath(bookingNumber: string): string {
   return `${CABINET_BOOKINGS_PATH}/${encodeURIComponent(bookingNumber)}`
 }
+
+/** Documents: privacy policy and consent to personal data processing. */
+export const PRIVACY_PATH = '/privacy'
+
+export const CONSENT_PATH = '/consent'

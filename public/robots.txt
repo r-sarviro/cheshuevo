@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /cabinet
 
 Sitemap: https://drakonsk.ru/sitemap.xml

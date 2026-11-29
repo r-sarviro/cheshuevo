@@ -1,0 +1,67 @@
+/* Document page: one column of text, same rhythm as the "О нас" story block. */
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg);
+  color: var(--c-ink);
+}
+
+.main {
+  flex: 1 0 auto;
+}
+
+/* Full Wrap width — short legal copy reads fine without a measure cap. */
+.head {
+  max-width: none;
+}
+
+.title {
+  margin: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Half of section-to-section gap on each side of the rule (same as About). */
+.blockDivider {
+  margin-block: var(--s-6);
+}
+
+@media (min-width: 640px) {
+  .blockDivider {
+    margin-block: var(--s-7);
+  }
+}
+
+.blocks {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.blockTitle {
+  margin: 0 0 var(--s-2);
+}
+
+.text {
+  margin: 0 0 12px;
+  color: var(--c-ink-muted);
+}
+
+.text:last-child {
+  margin-bottom: 0;
+}
+
+.list {
+  margin: 0 0 12px;
+  padding-left: 1.25em;
+  color: var(--c-ink-muted);
+}
+
+.list:last-child {
+  margin-bottom: 0;
+}
+
+.list li + li {
+  margin-top: var(--s-1);
+}

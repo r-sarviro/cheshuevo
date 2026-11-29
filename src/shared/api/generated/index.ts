@@ -6,6 +6,7 @@ export type {
   TCustomerBookingRequest,
   TCustomerBookingResource,
   TCustomerMeSchema,
+  TUpdateCustomerProfileRequest,
   TCustomerSessionSchema,
   TDragonResource,
   TDragonResourceWire,

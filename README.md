@@ -56,6 +56,8 @@ After changing `openapi.json`, regenerate client types with `yarn api:types`.
 | ---------------------------------- | --------------------------------------- |
 | `/`                                | Landing (hero, catalog, info blocks)    |
 | `/about`                           | About / how it works / place / contacts |
+| `/privacy`                         | Privacy policy                          |
+| `/consent`                         | Consent to personal data processing     |
 | `/dragons/:dragonId`               | Dragon page + booking wizard            |
 | `/cabinet/login`                   | Cabinet login (email OTP)               |
 | `/cabinet/bookings`                | Customer bookings                       |

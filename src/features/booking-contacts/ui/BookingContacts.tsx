@@ -29,6 +29,8 @@ export interface IBookingContactsProps {
   emailErrorId?: string
   alert?: ReactNode
   actions?: ReactNode
+  /** Line under the buttons, e.g. consent to personal data processing. */
+  footnote?: ReactNode
   onSubmit?: (event: FormEvent<HTMLFormElement>) => void
   className?: string
 }
@@ -49,6 +51,7 @@ const BookingContacts = (props: IBookingContactsProps) => {
     emailErrorId = 'booking-email-error',
     alert,
     actions,
+    footnote,
     onSubmit,
     className,
   } = props
@@ -113,6 +116,7 @@ const BookingContacts = (props: IBookingContactsProps) => {
         />
       </Field>
       {actions ? <div className={styles.actions}>{actions}</div> : null}
+      {footnote}
     </form>
   )
 }
