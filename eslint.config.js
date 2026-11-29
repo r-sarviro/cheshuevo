@@ -41,6 +41,26 @@ export default tseslint.config(
         'warn',
         { allowConstantExport: true },
       ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message:
+            'XSS risk: do not use dangerouslySetInnerHTML (see xss-hygiene rule).',
+        },
+        {
+          selector:
+            "AssignmentExpression[left.type='MemberExpression'][left.property.name='innerHTML']",
+          message:
+            'XSS risk: do not assign to innerHTML (see xss-hygiene rule).',
+        },
+        {
+          selector:
+            "CallExpression[callee.name='eval'], CallExpression[callee.object.name='document'][callee.property.name='write']",
+          message:
+            'XSS risk: do not use eval() or document.write (see xss-hygiene rule).',
+        },
+      ],
     },
   },
   {

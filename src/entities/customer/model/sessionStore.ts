@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 
+import { notifySessionEnded } from '@/shared/api'
+
 import type { ICabinetSession, ICabinetSessionToken } from './types'
 
 export const STORAGE_KEY = 'drakonsk.cabinet.session.v2'
@@ -10,13 +12,19 @@ export type TCabinetSessionState = {
   expiresAt: string | null
   email: string | null
   name: string | null
+  phone: string | null
   signIn: (
     session: ICabinetSessionToken & {
       email?: string | null
       name?: string | null
+      phone?: string | null
     },
   ) => void
-  setProfile: (payload: { email?: string | null; name?: string | null }) => void
+  setProfile: (payload: {
+    email?: string | null
+    name?: string | null
+    phone?: string | null
+  }) => void
   signOut: () => void
   isAuthenticated: () => boolean
   hydrate: () => void
@@ -39,7 +47,10 @@ function readStored(): ICabinetSession | null {
       window.localStorage.removeItem(STORAGE_KEY)
       return null
     }
-    return parsed
+    return {
+      ...parsed,
+      phone: parsed.phone ?? null,
+    }
   } catch {
     return null
   }
@@ -63,13 +74,22 @@ export const useCabinetSessionStore = create<TCabinetSessionState>(
     expiresAt: initial?.expiresAt ?? null,
     email: initial?.email ?? null,
     name: initial?.name ?? null,
-    signIn: ({ token, tokenType, expiresAt, email = null, name = null }) => {
+    phone: initial?.phone ?? null,
+    signIn: ({
+      token,
+      tokenType,
+      expiresAt,
+      email = null,
+      name = null,
+      phone = null,
+    }) => {
       const next: ICabinetSession = {
         token,
         tokenType,
         expiresAt,
         email: email ? email.trim().toLowerCase() : null,
         name,
+        phone,
       }
       writeStored(next)
       set({
@@ -78,9 +98,10 @@ export const useCabinetSessionStore = create<TCabinetSessionState>(
         expiresAt: next.expiresAt,
         email: next.email,
         name: next.name,
+        phone: next.phone,
       })
     },
-    setProfile: ({ email, name }) => {
+    setProfile: ({ email, name, phone }) => {
       const state = get()
       if (!state.token || !state.expiresAt) return
       const next: ICabinetSession = {
@@ -94,9 +115,10 @@ export const useCabinetSessionStore = create<TCabinetSessionState>(
               : null
             : state.email,
         name: name !== undefined ? name : state.name,
+        phone: phone !== undefined ? phone : state.phone,
       }
       writeStored(next)
-      set({ email: next.email, name: next.name })
+      set({ email: next.email, name: next.name, phone: next.phone })
     },
     signOut: () => {
       writeStored(null)
@@ -106,7 +128,9 @@ export const useCabinetSessionStore = create<TCabinetSessionState>(
         expiresAt: null,
         email: null,
         name: null,
+        phone: null,
       })
+      notifySessionEnded()
     },
     isAuthenticated: () => {
       const { token, expiresAt } = get()
@@ -126,6 +150,7 @@ export const useCabinetSessionStore = create<TCabinetSessionState>(
           expiresAt: null,
           email: null,
           name: null,
+          phone: null,
         })
         return
       }
@@ -135,6 +160,7 @@ export const useCabinetSessionStore = create<TCabinetSessionState>(
         expiresAt: stored.expiresAt,
         email: stored.email,
         name: stored.name,
+        phone: stored.phone,
       })
     },
   }),

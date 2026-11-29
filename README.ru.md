@@ -30,7 +30,8 @@ yarn dev
 | `yarn format:check` | Prettier check                                             |
 | `yarn typecheck`    | Проверка TypeScript                                        |
 | `yarn api:types`    | Генерация типов API из `openapi.json`                      |
-| `yarn check`        | lint + lint:fsd + typecheck                                |
+| `yarn audit`        | CVE production-зависимостей (severity ≥ low)               |
+| `yarn check`        | lint + lint:fsd + typecheck + audit                        |
 | `yarn test`         | Unit-тесты (Vitest)                                        |
 | `yarn test:watch`   | Unit-тесты в watch                                         |
 | `yarn test:e2e`     | E2E (Playwright)                                           |
@@ -55,6 +56,8 @@ yarn dev
 | ---------------------------------- | ----------------------------------------------- |
 | `/`                                | Лендинг (hero, каталог, инфо-блоки)             |
 | `/about`                           | О прокате / как это работает / место / контакты |
+| `/privacy`                         | Политика конфиденциальности                     |
+| `/consent`                         | Согласие на обработку персональных данных       |
 | `/dragons/:dragonId`               | Страница дракона + мастер бронирования          |
 | `/cabinet/login`                   | Вход в кабинет (email OTP)                      |
 | `/cabinet/bookings`                | Брони клиента                                   |

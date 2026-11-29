@@ -7,6 +7,8 @@ export type TPublicBookingCreated =
 export type TCustomerBookingResource =
   components['schemas']['CustomerBookingResource']
 export type TCustomerMeSchema = components['schemas']['CustomerMeSchema']
+export type TUpdateCustomerProfileRequest =
+  components['schemas']['UpdateCustomerProfileRequest']
 export type TCustomerSessionSchema =
   components['schemas']['CustomerSessionSchema']
 export type TEmailVerificationCreated =

@@ -78,7 +78,16 @@ export const useBookingDraftStore = create<TBookingDraftState>((set) => ({
       otpExhausted: exhausted === undefined ? state.otpExhausted : exhausted,
     })),
   setCreatedBooking: (createdBooking) =>
-    set({ createdBooking, step: 'result', conflictMessage: null }),
+    set({
+      createdBooking,
+      step: 'result',
+      conflictMessage: null,
+      verificationId: null,
+      verificationToken: null,
+      resendAfterSeconds: 0,
+      otpAttemptsLeft: null,
+      otpExhausted: false,
+    }),
   setConflict: (conflictMessage) =>
     set({ conflictMessage, step: 'conflict', createdBooking: null }),
   clearSession: () => set({ ...empty }),

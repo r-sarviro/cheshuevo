@@ -6,6 +6,7 @@ export type {
   TCustomerBookingRequest,
   TCustomerBookingResource,
   TCustomerMeSchema,
+  TUpdateCustomerProfileRequest,
   TCustomerSessionSchema,
   TDragonResource,
   TDragonResourceWire,
@@ -24,9 +25,11 @@ export {
   type ApiErrorBody,
 } from './client'
 export {
+  notifySessionEnded,
   notifyUnauthorized,
   readCustomerToken,
   registerCustomerTokenGetter,
+  registerSessionEndedHandler,
   registerUnauthorizedHandler,
 } from './authBridge'
 export { queryClient } from './queryClient'

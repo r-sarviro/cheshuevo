@@ -38,6 +38,8 @@ export interface ICabinetLoginSession {
 export interface ICabinetLoginProps {
   redirectHint?: ReactNode
   onSuccess?: (session: ICabinetLoginSession) => void
+  /** Line under "Get code" on the email step (consent to data processing). */
+  consent?: ReactNode
   className?: string
 }
 
@@ -55,7 +57,7 @@ function readResendAfter(error: ApiError): number | null {
 
 /** Cabinet login: email → OTP (CAB-002), no password. */
 const CabinetLogin = (props: ICabinetLoginProps) => {
-  const { redirectHint, onSuccess, className } = props
+  const { redirectHint, onSuccess, consent, className } = props
   const { t } = useTranslation()
   const signIn = useCabinetSessionStore((s) => s.signIn)
   const setProfile = useCabinetSessionStore((s) => s.setProfile)
@@ -197,7 +199,7 @@ const CabinetLogin = (props: ICabinetLoginProps) => {
       try {
         const me = await getCustomerMe()
         name = me.name
-        setProfile({ email: me.email, name: me.name })
+        setProfile({ email: me.email, name: me.name, phone: me.phone })
       } catch {
         setProfile({ email: sessionEmail })
       }
@@ -336,6 +338,7 @@ const CabinetLogin = (props: ICabinetLoginProps) => {
               {t('cabinet.loginGetCode')}
             </Button>
           </div>
+          {consent}
         </form>
       </div>
     )

@@ -30,7 +30,8 @@ yarn dev
 | `yarn format:check` | Prettier check                                      |
 | `yarn typecheck`    | TypeScript check                                    |
 | `yarn api:types`    | Generate API types from `openapi.json`              |
-| `yarn check`        | lint + lint:fsd + typecheck                         |
+| `yarn audit`        | Production dependency CVE check (severity ≥ low)    |
+| `yarn check`        | lint + lint:fsd + typecheck + audit                 |
 | `yarn test`         | Unit tests (Vitest)                                 |
 | `yarn test:watch`   | Unit tests in watch mode                            |
 | `yarn test:e2e`     | E2E (Playwright)                                    |
@@ -55,6 +56,8 @@ After changing `openapi.json`, regenerate client types with `yarn api:types`.
 | ---------------------------------- | --------------------------------------- |
 | `/`                                | Landing (hero, catalog, info blocks)    |
 | `/about`                           | About / how it works / place / contacts |
+| `/privacy`                         | Privacy policy                          |
+| `/consent`                         | Consent to personal data processing     |
 | `/dragons/:dragonId`               | Dragon page + booking wizard            |
 | `/cabinet/login`                   | Cabinet login (email OTP)               |
 | `/cabinet/bookings`                | Customer bookings                       |

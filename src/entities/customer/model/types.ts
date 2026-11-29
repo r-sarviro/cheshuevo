@@ -1,6 +1,7 @@
 export interface ICustomerProfile {
   email: string
   name: string | null
+  phone: string | null
 }
 
 export interface ICabinetSessionToken {
@@ -15,4 +16,5 @@ export interface ICabinetSession {
   expiresAt: string
   email: string | null
   name: string | null
+  phone: string | null
 }

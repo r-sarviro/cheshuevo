@@ -226,7 +226,8 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /** Update customer profile name and phone */
+        patch: operations["customer.me.update"];
         trace?: never;
     };
     "/v1/customer/logout": {
@@ -609,8 +610,16 @@ export interface components {
         };
         /** CustomerProfileSchema */
         CustomerProfileSchema: {
-            name: string;
+            name: string | null;
             email: string;
+            phone: string | null;
+        };
+        /** UpdateCustomerProfileRequest */
+        UpdateCustomerProfileRequest: {
+            /** @description Display name after trim; required, max 50 characters. */
+            name: string;
+            /** @description Optional phone; empty string clears the stored phone. Digits normalized server-side (11 digits starting with 7 or 8). */
+            phone: string;
         };
         /** CustomerResource */
         CustomerResource: {
@@ -1463,6 +1472,43 @@ export interface operations {
                     "application/json": components["schemas"]["CustomerMeSchema"];
                 };
             };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "customer.me.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCustomerProfileRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerMeSchema"];
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
             /** @description Too many requests */
             429: {
                 headers: {

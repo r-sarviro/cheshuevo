@@ -16,12 +16,14 @@ import {
 import type { IFlightWorld } from '../lib/types'
 import { createWorld, flapBird, resizeWorld, stepWorld } from '../lib/world'
 import { useFlightStore } from '../model/flightStore'
+import { useFlightHint } from '../model/useFlightHint'
 
 import styles from './DragonFlightGame.module.css'
 
 /** Full-viewport Flappy-style flight: canvas world + HUD overlays. */
 const DragonFlightGame = () => {
   const { t } = useTranslation()
+  const hint = useFlightHint()
   const navigate = useNavigate()
   const status = useFlightStore((state) => state.status)
   const score = useFlightStore((state) => state.score)
@@ -253,9 +255,17 @@ const DragonFlightGame = () => {
 
         <div className={styles.center}>
           {status === 'ready' && (
-            <div className={styles.panel}>
-              <Typography variant="h2">{t('play.title')}</Typography>
-              <p className={styles.hint}>{t('play.tapToStart')}</p>
+            <div
+              className={[styles.panel, styles.panelTap].join(' ')}
+              onPointerDown={(event) => {
+                event.preventDefault()
+                onFlap()
+              }}
+            >
+              <Typography as="h1" variant="h2">
+                {t('play.title')}
+              </Typography>
+              <p className={styles.hint}>{hint}</p>
             </div>
           )}
           {status === 'gameOver' && (

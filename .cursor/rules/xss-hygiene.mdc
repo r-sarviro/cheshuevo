@@ -1,0 +1,32 @@
+---
+description: React UI, redirects, or untrusted data — no unsafe HTML; safe links and return paths
+globs: '**/*.{ts,tsx}'
+alwaysApply: false
+---
+
+# XSS hygiene
+
+When editing React UI, routing redirects, or any code that renders or navigates from untrusted data.
+
+## Forbidden
+
+- `dangerouslySetInnerHTML`
+- Direct `innerHTML` / `outerHTML` assignment
+- `document.write`
+- `eval` / `new Function` with dynamic strings
+
+## Rendering
+
+- Render user input and API strings as React text nodes or via i18n (`t(...)`), never as HTML.
+- Do not inject markup from the API, CMS, or query params into the DOM.
+
+## Links and navigation
+
+- External `target="_blank"` links must include `rel="noopener noreferrer"`.
+- Return paths / URLs from location state or query must be same-app relative paths only — use `@src/features/cabinet-auth/lib/safeReturnPath.ts` (or the feature public API). Do not pass raw absolute URLs into redirects or `navigate`.
+
+## Preferences
+
+- Prefer project ESLint `no-restricted-syntax` in `@eslint.config.js` (and `yarn lint` / `yarn check`) over ad-hoc exceptions. Rule text covers cases lint may not catch yet (`outerHTML`, `new Function`).
+- If HTML from a trusted source is ever required, sanitize with an explicit, reviewed library and document why — do not add unchecked exceptions.
+- Extend existing safe helpers in this project; do not invent a parallel URL/HTML sanitization stack.

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 
@@ -7,19 +7,25 @@ import {
   useCabinetSessionStore,
   useCustomerMeQuery,
 } from '@/entities/customer'
+import { useUpdateProfileMutation } from '@/features/update-profile'
 import { CABINET_LOGIN_PATH } from '@/shared/config'
 import { useDocumentMeta } from '@/shared/lib/document-meta'
-import { ProfileForm } from '@/widgets/profile-form'
+import { Note } from '@/shared/ui/note'
+import { ProfileForm, type TProfileFormValues } from '@/widgets/profile-form'
 
-/** Read-only cabinet profile from GET customer/me. */
+/** Cabinet profile editor with save flash and logout. */
 const CabinetProfilePage = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const email = useCabinetSessionStore((s) => s.email) ?? ''
-  const name = useCabinetSessionStore((s) => s.name)
-  const setProfile = useCabinetSessionStore((s) => s.setProfile)
-  const signOut = useCabinetSessionStore((s) => s.signOut)
+  const sessionName = useCabinetSessionStore((s) => s.name)
+  const sessionPhone = useCabinetSessionStore((s) => s.phone)
   const meQuery = useCustomerMeQuery()
+  const name = meQuery.data ? meQuery.data.name : sessionName
+  const phone = meQuery.data ? (meQuery.data.phone ?? '') : (sessionPhone ?? '')
+  const signOut = useCabinetSessionStore((s) => s.signOut)
+  const updateProfile = useUpdateProfileMutation()
+  const [alert, setAlert] = useState<ReactNode>(null)
 
   useDocumentMeta({
     title: t('seo.cabinet.profile.title'),
@@ -27,10 +33,26 @@ const CabinetProfilePage = () => {
     noIndex: true,
   })
 
-  useEffect(() => {
-    if (!meQuery.data) return
-    setProfile({ email: meQuery.data.email, name: meQuery.data.name })
-  }, [meQuery.data, setProfile])
+  const onSubmit = async (values: TProfileFormValues) => {
+    setAlert(null)
+    try {
+      await updateProfile.mutateAsync({
+        name: values.name,
+        phone: values.phone,
+      })
+      setAlert(
+        <Note tone="jade" icon="check">
+          {t('cabinet.saveSuccess')}
+        </Note>,
+      )
+    } catch {
+      setAlert(
+        <Note tone="peach" icon="cross" alert>
+          {t('cabinet.saveFailed')}
+        </Note>,
+      )
+    }
+  }
 
   const onLogout = async () => {
     try {
@@ -47,8 +69,15 @@ const CabinetProfilePage = () => {
 
   return (
     <ProfileForm
+      key={meQuery.dataUpdatedAt}
       email={meQuery.data?.email ?? email}
-      name={meQuery.data?.name ?? name}
+      defaultValues={{
+        name: name ?? '',
+        phone: phone ?? '',
+      }}
+      onSubmit={onSubmit}
+      loading={updateProfile.isPending}
+      alert={alert}
       onLogout={() => {
         void onLogout()
       }}
