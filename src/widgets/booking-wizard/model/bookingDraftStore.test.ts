@@ -70,8 +70,15 @@ describe('useBookingDraftStore', () => {
     expect(state.otpExhausted).toBe(false)
   })
 
-  it('sets result step on successful booking', () => {
+  it('sets result step on successful booking and scrubs verification', () => {
     useBookingDraftStore.getState().resetForDragon(2, PERIOD)
+    useBookingDraftStore.getState().setContacts(CONTACTS)
+    useBookingDraftStore.getState().setVerification({
+      verificationId: 'ver-ok',
+      resendAfterSeconds: 30,
+    })
+    useBookingDraftStore.getState().setVerificationToken('tok-secret')
+    useBookingDraftStore.getState().setOtpFeedback({ attemptsLeft: 2 })
     useBookingDraftStore.getState().setConflict('stale')
     useBookingDraftStore.getState().setCreatedBooking(BOOKING)
 
@@ -79,6 +86,12 @@ describe('useBookingDraftStore', () => {
     expect(state.step).toBe('result')
     expect(state.createdBooking).toEqual(BOOKING)
     expect(state.conflictMessage).toBeNull()
+    expect(state.contacts).toEqual(CONTACTS)
+    expect(state.verificationId).toBeNull()
+    expect(state.verificationToken).toBeNull()
+    expect(state.resendAfterSeconds).toBe(0)
+    expect(state.otpAttemptsLeft).toBeNull()
+    expect(state.otpExhausted).toBe(false)
   })
 
   it('sets conflict step and clears booking', () => {

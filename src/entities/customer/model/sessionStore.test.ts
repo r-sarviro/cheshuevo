@@ -1,11 +1,18 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { registerSessionEndedHandler } from '@/shared/api'
 
 import { STORAGE_KEY, useCabinetSessionStore } from './sessionStore'
 
 describe('useCabinetSessionStore', () => {
   beforeEach(() => {
     window.localStorage.clear()
+    registerSessionEndedHandler(() => undefined)
     useCabinetSessionStore.getState().signOut()
+  })
+
+  afterEach(() => {
+    registerSessionEndedHandler(() => undefined)
   })
 
   it('persists token session and reports authenticated', () => {
@@ -34,5 +41,29 @@ describe('useCabinetSessionStore', () => {
 
     expect(useCabinetSessionStore.getState().isAuthenticated()).toBe(false)
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull()
+  })
+
+  it('notifies session ended on signOut and on expiry', () => {
+    const onEnded = vi.fn()
+    registerSessionEndedHandler(onEnded)
+
+    const expiresAt = new Date(Date.now() + 60_000).toISOString()
+    useCabinetSessionStore.getState().signIn({
+      token: 'abc',
+      tokenType: 'Bearer',
+      expiresAt,
+      email: 'anna@example.com',
+    })
+    useCabinetSessionStore.getState().signOut()
+    expect(onEnded).toHaveBeenCalledTimes(1)
+
+    onEnded.mockClear()
+    useCabinetSessionStore.getState().signIn({
+      token: 'abc',
+      tokenType: 'Bearer',
+      expiresAt: new Date(Date.now() - 1_000).toISOString(),
+    })
+    expect(useCabinetSessionStore.getState().isAuthenticated()).toBe(false)
+    expect(onEnded).toHaveBeenCalledTimes(1)
   })
 })

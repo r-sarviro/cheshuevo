@@ -30,7 +30,8 @@ yarn dev
 | `yarn format:check` | Prettier check                                             |
 | `yarn typecheck`    | Проверка TypeScript                                        |
 | `yarn api:types`    | Генерация типов API из `openapi.json`                      |
-| `yarn check`        | lint + lint:fsd + typecheck                                |
+| `yarn audit`        | CVE production-зависимостей (severity ≥ low)               |
+| `yarn check`        | lint + lint:fsd + typecheck + audit                        |
 | `yarn test`         | Unit-тесты (Vitest)                                        |
 | `yarn test:watch`   | Unit-тесты в watch                                         |
 | `yarn test:e2e`     | E2E (Playwright)                                           |
