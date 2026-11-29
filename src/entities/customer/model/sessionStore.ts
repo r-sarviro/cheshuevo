@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 
+import { notifySessionEnded } from '@/shared/api'
+
 import type { ICabinetSession, ICabinetSessionToken } from './types'
 
 export const STORAGE_KEY = 'drakonsk.cabinet.session.v2'
@@ -107,6 +109,7 @@ export const useCabinetSessionStore = create<TCabinetSessionState>(
         email: null,
         name: null,
       })
+      notifySessionEnded()
     },
     isAuthenticated: () => {
       const { token, expiresAt } = get()

@@ -21,8 +21,6 @@ void i18n.use(initReactI18next).init({
   interpolation: {
     escapeValue: false,
   },
-  // Avoid Locize promo noise in tests/console
-  showSupportNotice: false,
 })
 
 export { i18n }

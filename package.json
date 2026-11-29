@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -b --noEmit",
     "api:types": "openapi-typescript openapi.json -o src/shared/api/generated/schema.d.ts",
-    "check": "yarn lint && yarn lint:fsd && yarn typecheck",
+    "audit": "yarn npm audit --recursive --environment production --severity low",
+    "check": "yarn lint && yarn lint:fsd && yarn typecheck && yarn audit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
@@ -25,7 +26,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
     "@tanstack/react-query": "^5.90.2",
-    "i18next": "^25.5.2",
+    "i18next": "^26.3.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
