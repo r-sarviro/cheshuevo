@@ -1107,6 +1107,61 @@
             "customerBearer": []
           }
         ]
+      },
+      "patch": {
+        "operationId": "customer.me.update",
+        "tags": ["Cabinet"],
+        "summary": "Update customer profile name and phone",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomerProfileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerMeSchema"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationException"
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "Error overview."
+                    }
+                  },
+                  "required": ["message"]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "customerBearer": []
+          }
+        ]
       }
     },
     "/v1/customer/logout": {
@@ -2704,14 +2759,33 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": ["string", "null"]
           },
           "email": {
             "type": "string"
+          },
+          "phone": {
+            "type": ["string", "null"]
           }
         },
-        "required": ["name", "email"],
+        "required": ["name", "email", "phone"],
         "title": "CustomerProfileSchema"
+      },
+      "UpdateCustomerProfileRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "Display name after trim; required, max 50 characters."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Optional phone; empty string clears the stored phone. Digits normalized server-side (11 digits starting with 7 or 8)."
+          }
+        },
+        "required": ["name", "phone"],
+        "title": "UpdateCustomerProfileRequest"
       },
       "CustomerResource": {
         "type": "object",

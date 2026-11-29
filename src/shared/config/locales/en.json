@@ -151,12 +151,13 @@
   },
   "play": {
     "title": "Test flight",
-    "tapToStart": "Tap or press Space to fly",
     "gameOver": "Crashed",
     "score": "Score",
     "best": "Best: {{score}}",
     "restart": "Try again",
-    "back": "Back"
+    "back": "Back",
+    "hintKeys": "Space, Enter, Up arrow, or click to take off",
+    "hintTouch": "Tap the screen to take off"
   },
   "cabinet": {
     "tabsAria": "Cabinet sections",
@@ -195,8 +196,16 @@
     "statusPaid": "Paid",
     "profileTitle": "Profile",
     "nameLabel": "Name",
+    "nameRequired": "Tell us how to address you",
+    "nameTooLong": "Name is longer than 50 characters. Shorten it",
+    "phoneLabel": "Phone, optional",
+    "phoneHint": "The manager will call if something changes with the booking",
+    "phoneError": "Check the number: 11 digits, e.g. +7 900 123-45-67",
     "emailLabel": "Email",
     "emailHint": "You sign in with this email, so it cannot be changed",
+    "save": "Save",
+    "saveSuccess": "Saved.",
+    "saveFailed": "Could not save. Try again.",
     "loginLead": "Sign in with the email you used to book a dragon. No password: we will send a code.",
     "loginGetCode": "Get code",
     "loginSubmit": "Sign in",
@@ -269,6 +278,109 @@
         "title": "Profile | Drakonsk",
         "description": "Name and phone for booking contact."
       }
+    }
+  },
+  "legal": {
+    "footer": {
+      "nav": "Documents",
+      "privacy": "Privacy policy",
+      "consent": "Consent to data processing"
+    },
+    "consentLine": "By pressing \"{{button}}\", you agree to <consent>personal data processing</consent> and accept the <privacy>privacy policy</privacy>.",
+    "newTab": "(opens in a new tab)",
+    "common": {
+      "studyTitle": "This is a study project",
+      "studyBody": "Drakonsk was built at a hackathon. The dragon rental is fictional — no dragons are handed out. Still, the site works: bookings are saved and emails are sent.",
+      "contactTitle": "Where to write",
+      "contactBody": "Questions about data and deletion requests go to:",
+      "seeAlso": "Other documents"
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "metaTitle": "Privacy policy | Drakonsk",
+      "metaDescription": "What data Drakonsk rental collects, why, whom it shares with, how long it keeps, and how to delete it.",
+      "lead": "What Drakonsk knows about you, why it needs it, whom we share it with, and how to delete it.",
+      "sections": [
+        {
+          "title": "What data we collect",
+          "items": [
+            "Name and email you enter when booking.",
+            "Phone, if you added it in the cabinet profile.",
+            "Bookings: dragon, time, amount, and payment status."
+          ]
+        },
+        {
+          "title": "Why we need it",
+          "paragraphs": [
+            "To create a booking, send a code and confirmations by email, open your cabinet, and contact you about the booking. We do not send marketing mail."
+          ]
+        },
+        {
+          "title": "Whom we share it with",
+          "items": [
+            "Rental staff see bookings in the admin panel to issue and return dragons.",
+            "The mail service Resend receives your email and message text to deliver codes and confirmations."
+          ],
+          "paragraphs": ["We do not share or sell data to anyone else."]
+        },
+        {
+          "title": "What stays in the browser",
+          "items": [
+            "Site theme: day or night.",
+            "Cabinet sign-in: email, name, phone from the profile, and a sign-in key. The key lasts 30 days, then the site asks for a code from email again.",
+            "Best score in Test flight."
+          ],
+          "paragraphs": [
+            "All of this stays only on your device in browser storage (localStorage). It does not leave by itself. The site sends only the sign-in key to the server when it opens your bookings."
+          ]
+        },
+        {
+          "title": "How long we keep it",
+          "paragraphs": [
+            "While this study project runs. Cabinet sign-in on your device lasts 30 days."
+          ]
+        },
+        {
+          "title": "How to change or delete data",
+          "paragraphs": [
+            "You can change name and phone in the cabinet profile.",
+            "To delete everything, write to us from the email you used for bookings. We will delete the data and reply when done."
+          ]
+        }
+      ]
+    },
+    "consent": {
+      "title": "Consent to personal data processing",
+      "metaTitle": "Consent to personal data processing | Drakonsk",
+      "metaDescription": "What you agree to when you leave an email for a booking or cabinet sign-in at Drakonsk, and how to withdraw consent.",
+      "lead": "When you leave an email and press Get code for a booking or cabinet sign-in, you agree to what is described below.",
+      "sections": [
+        {
+          "title": "Which data",
+          "paragraphs": [
+            "Name, email, phone from the profile, and details of your bookings."
+          ]
+        },
+        {
+          "title": "What we do with it",
+          "items": [
+            "Store and use it to create a booking, open the cabinet, and contact you.",
+            "Send code and confirmation emails via the Resend mail service."
+          ]
+        },
+        {
+          "title": "How long consent lasts",
+          "paragraphs": [
+            "While this study project runs, or until you withdraw consent."
+          ]
+        },
+        {
+          "title": "How to withdraw consent",
+          "paragraphs": [
+            "Write to us from the email you used for bookings. We will delete your data, and you will no longer be able to sign in with that email."
+          ]
+        }
+      ]
     }
   }
 }

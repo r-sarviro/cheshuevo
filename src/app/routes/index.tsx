@@ -16,6 +16,7 @@ import {
 import { AboutPage } from '@/pages/about'
 import { DragonBookingPage } from '@/pages/dragon-booking'
 import { HomePage } from '@/pages/home'
+import { ConsentPage, PrivacyPage } from '@/pages/legal'
 import { NotFoundPage } from '@/pages/not-found'
 import { PlayPage } from '@/pages/play'
 import {
@@ -24,10 +25,12 @@ import {
   CABINET_BOOKINGS_PATH,
   CABINET_LOGIN_PATH,
   CABINET_PROFILE_PATH,
+  CONSENT_PATH,
   DRAGON_ROUTE,
   HOME_PATH,
   NOT_FOUND_PATH,
   PLAY_PATH,
+  PRIVACY_PATH,
 } from '@/shared/config'
 
 import RootLayout from './RootLayout'
@@ -38,6 +41,8 @@ export const appRouter = createBrowserRouter(
     <Route element={<RootLayout />}>
       <Route path={HOME_PATH} element={<HomePage />} />
       <Route path={ABOUT_PATH} element={<AboutPage />} />
+      <Route path={PRIVACY_PATH} element={<PrivacyPage />} />
+      <Route path={CONSENT_PATH} element={<ConsentPage />} />
       <Route path={PLAY_PATH} element={<PlayPage />} />
       <Route path={DRAGON_ROUTE} element={<DragonBookingPage />} />
       <Route path={CABINET_LOGIN_PATH} element={<CabinetLoginPage />} />

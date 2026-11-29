@@ -126,8 +126,9 @@ export const customerBookingDetailSchema = z.object({
 
 export const customerMeSchema = z.object({
   customer: z.object({
-    name: z.string(),
+    name: z.string().nullable(),
     email: z.string(),
+    phone: z.string().nullable(),
   }),
 })
 

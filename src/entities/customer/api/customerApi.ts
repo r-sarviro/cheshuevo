@@ -1,6 +1,20 @@
-import { apiRequest, customerMeSchema, parseWire } from '@/shared/api'
+import {
+  apiRequest,
+  customerMeSchema,
+  parseWire,
+  type TUpdateCustomerProfileRequest,
+} from '@/shared/api'
 
 import type { ICustomerProfile } from '../model/types'
+
+function mapCustomerMe(raw: unknown): ICustomerProfile {
+  const wire = parseWire(customerMeSchema, raw)
+  return {
+    email: wire.customer.email,
+    name: wire.customer.name,
+    phone: wire.customer.phone,
+  }
+}
 
 /** GET /api/v1/customer/me */
 export async function getCustomerMe(
@@ -10,11 +24,21 @@ export async function getCustomerMe(
     auth: 'customer',
     signal,
   })
-  const wire = parseWire(customerMeSchema, raw)
-  return {
-    email: wire.customer.email,
-    name: wire.customer.name,
-  }
+  return mapCustomerMe(raw)
+}
+
+/** PATCH /api/v1/customer/me — name and phone; empty phone clears it. */
+export async function updateCustomerMe(
+  payload: TUpdateCustomerProfileRequest,
+  signal?: AbortSignal,
+): Promise<ICustomerProfile> {
+  const raw = await apiRequest<unknown>('/customer/me', {
+    method: 'PATCH',
+    auth: 'customer',
+    body: payload,
+    signal,
+  })
+  return mapCustomerMe(raw)
 }
 
 /** POST /api/v1/customer/logout → 204 */

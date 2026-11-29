@@ -64,6 +64,7 @@ const dragonIds = await fetchDragonIds().catch((error) => {
 
 const robots = `User-agent: *
 Allow: /
+Disallow: /cabinet
 
 Sitemap: ${siteUrl}/sitemap.xml
 `
@@ -72,6 +73,8 @@ const urls = [
   '/',
   '/about',
   '/test-flight',
+  '/privacy',
+  '/consent',
   ...dragonIds.map((id) => `/dragons/${id}`),
 ]
 const urlEntries = urls

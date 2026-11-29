@@ -7,6 +7,7 @@ import {
   safeReturnPath,
   useCabinetSessionStore,
 } from '@/features/cabinet-auth'
+import { ConsentLine } from '@/features/legal-consent'
 import { CABINET_BOOKINGS_PATH } from '@/shared/config'
 import { useDocumentMeta } from '@/shared/lib/document-meta'
 import { Wrap } from '@/shared/ui/layout'
@@ -104,6 +105,7 @@ const CabinetLoginPage = () => {
           <div className={styles.mainNarrow}>
             <CabinetLogin
               redirectHint={redirectHint}
+              consent={<ConsentLine buttonLabel={t('cabinet.loginGetCode')} />}
               onSuccess={() => {
                 void navigate(returnPath, { replace: true })
               }}

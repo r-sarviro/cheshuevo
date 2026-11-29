@@ -8,5 +8,9 @@ export type {
   ICabinetSessionToken,
   ICustomerProfile,
 } from './model/types'
-export { getCustomerMe, logoutCustomer } from './api/customerApi'
+export {
+  getCustomerMe,
+  logoutCustomer,
+  updateCustomerMe,
+} from './api/customerApi'
 export { customerQueryKeys, useCustomerMeQuery } from './api/useCustomerMeQuery'

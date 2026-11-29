@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 
 import { InstallAppButton } from '@/features/install-app'
+import { CONSENT_PATH, PRIVACY_PATH } from '@/shared/config'
 import { Brand } from '@/shared/ui/brand'
 import { Button } from '@/shared/ui/button'
 import { Icon } from '@/shared/ui/icon'
@@ -29,7 +32,7 @@ export interface ISiteFooterProps {
   className?: string
 }
 
-/** Landing footer: brand row, then contacts + © (no nav — links live in header). */
+/** Landing footer: brand row, then contacts + documents + ©. */
 const SiteFooter = (props: ISiteFooterProps) => {
   const {
     brand,
@@ -50,6 +53,13 @@ const SiteFooter = (props: ISiteFooterProps) => {
     className,
   } = props
 
+  const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const docs = [
+    { to: PRIVACY_PATH, label: t('legal.footer.privacy') },
+    { to: CONSENT_PATH, label: t('legal.footer.consent') },
+  ]
+
   const rootClass = [styles.root, className].filter(Boolean).join(' ')
   const night = theme === 'night'
   const localeIndex = locales.findIndex((item) => item.code === locale)
@@ -57,7 +67,6 @@ const SiteFooter = (props: ISiteFooterProps) => {
     locales.length > 0
       ? locales[(localeIndex >= 0 ? localeIndex + 1 : 0) % locales.length]
       : undefined
-  const hasBar = Boolean(phone || email || copy)
 
   return (
     <footer className={rootClass}>
@@ -115,28 +124,42 @@ const SiteFooter = (props: ISiteFooterProps) => {
           </div>
         </div>
 
-        {hasBar ? (
-          <div className={styles.bar}>
+        <div className={styles.bar}>
+          <div className={styles.line}>
+            {phone && phoneHref ? <Link href={phoneHref}>{phone}</Link> : null}
+            {phone && email ? (
+              <span className={styles.sep} aria-hidden="true">
+                ·
+              </span>
+            ) : null}
+            {email && emailHref ? <Link href={emailHref}>{email}</Link> : null}
             {phone || email ? (
-              <p className={styles.contacts}>
-                {phone && phoneHref ? (
-                  <Link href={phoneHref}>{phone}</Link>
-                ) : null}
-                {phone && email ? (
-                  <span className={styles.contactsSep} aria-hidden="true">
-                    ·
-                  </span>
-                ) : null}
-                {email && emailHref ? (
-                  <Link href={emailHref}>{email}</Link>
-                ) : null}
-              </p>
-            ) : (
-              <span />
-            )}
-            {copy ? <p className={styles.copy}>{copy}</p> : null}
+              <span className={styles.docSep} aria-hidden="true">
+                ·
+              </span>
+            ) : null}
+            <nav aria-label={t('legal.footer.nav')}>
+              <ul className={styles.docsList}>
+                {docs.map((doc, index) => (
+                  <li key={doc.to}>
+                    {index > 0 ? (
+                      <span className={styles.docSep} aria-hidden="true">
+                        ·
+                      </span>
+                    ) : null}
+                    <Link
+                      to={doc.to}
+                      aria-current={pathname === doc.to ? 'page' : undefined}
+                    >
+                      {doc.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
-        ) : null}
+          {copy ? <p className={styles.copy}>{copy}</p> : null}
+        </div>
       </Wrap>
     </footer>
   )

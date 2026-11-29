@@ -29,23 +29,45 @@
   margin-top: var(--s-5);
 }
 
-.contacts {
+.line {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  margin: 0;
+  color: var(--c-ink-muted);
+  font-size: var(--fs-small);
+}
+
+.sep,
+.docSep {
   color: var(--c-ink-muted);
 }
 
-.contactsSep {
-  color: var(--c-ink-muted);
+.docSep {
+  display: none;
 }
 
 .copy {
   margin: 0;
   color: var(--c-ink-muted);
   font-size: var(--fs-small);
+}
+
+.docsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docsList li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .localeSegment {
@@ -79,5 +101,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+  }
+
+  .docSep {
+    display: inline;
+  }
+
+  .docsList {
+    gap: 0 10px;
   }
 }

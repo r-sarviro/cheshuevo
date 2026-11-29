@@ -66,4 +66,26 @@ describe('useCabinetSessionStore', () => {
     expect(useCabinetSessionStore.getState().isAuthenticated()).toBe(false)
     expect(onEnded).toHaveBeenCalledTimes(1)
   })
+
+  it('persists phone via setProfile', () => {
+    const expiresAt = new Date(Date.now() + 60_000).toISOString()
+    useCabinetSessionStore.getState().signIn({
+      token: 'abc',
+      tokenType: 'Bearer',
+      expiresAt,
+      email: 'anna@example.com',
+      name: 'Анна',
+    })
+
+    useCabinetSessionStore.getState().setProfile({
+      name: 'Анна Петрова',
+      phone: '+7 900 123-45-67',
+    })
+
+    const state = useCabinetSessionStore.getState()
+    expect(state.name).toBe('Анна Петрова')
+    expect(state.phone).toBe('+7 900 123-45-67')
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    expect(raw).toContain('+7 900 123-45-67')
+  })
 })
